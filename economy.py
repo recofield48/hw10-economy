@@ -30,3 +30,17 @@ def q1():
 
 
 q1()
+# --- Q2: most expensive ---
+def q2():
+    priced = []
+    for item in items:
+        if item[B] != "NA":
+            priced.append((item[N], int(float(item[B]))))
+    priced.sort(key=lambda p: p[1], reverse=True)
+    print("Q2: 5 most expensive items")
+    for name, price in priced[:5]:
+        print(f"  {name}: {price:,}")
+    return priced[:5]
+
+
+q2()
