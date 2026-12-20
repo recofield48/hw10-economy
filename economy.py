@@ -1,0 +1,32 @@
+import csv
+
+N, C, S, B = 0, 1, 2, 3 
+
+
+def load(path="acnh_items.csv"):
+    with open(path, encoding="utf-8", newline="") as f:
+        reader = csv.reader(f)
+        next(reader)  # header
+        return list(reader)
+
+
+def top(counts, n=5):
+    """Biggest first: top n (key, value) pairs of a dict."""
+    return sorted(counts.items(), key=lambda kv: kv[1], reverse=True)[:n]
+
+
+items = load()
+
+
+
+def q1():
+    counts = {}
+    for item in items:
+        counts[item[C]] = counts.get(item[C], 0) + 1
+    print("Q1: Top 5 categories")
+    for cat, n in top(counts, 5):
+        print(f"  {cat}: {n}")
+    return counts
+
+
+q1()
