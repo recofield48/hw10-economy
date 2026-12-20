@@ -30,7 +30,7 @@ def q1():
 
 
 q1()
-# --- Q2: most expensive ---
+
 def q2():
     priced = []
     for item in items:
@@ -44,3 +44,20 @@ def q2():
 
 
 q2()
+
+def q3():
+    total, count = {}, {}
+    for item in items:
+        if item[S] != "NA":
+            total[item[C]] = total.get(item[C], 0) + float(item[S])
+            count[item[C]] = count.get(item[C], 0) + 1
+    avg = {c: total[c] / count[c] for c in total}
+    ranked = sorted(avg.items(), key=lambda kv: kv[1], reverse=True)
+    print("Q3: Average sell per category")
+    for cat, a in ranked:
+        print(f"  {cat}: {a:,.1f}")
+    print(f"  Worth the most: {ranked[0][0]}. Worth the least: {ranked[-1][0]}.")
+    return ranked
+
+
+q3()
