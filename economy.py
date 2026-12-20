@@ -81,3 +81,16 @@ def q4():
 
 
 q4()
+
+def q5():
+    na = {}
+    for item in items:
+        if item[B] == "NA":
+            na[item[C]] = na.get(item[C], 0) + 1
+    print("Q5: Which categories have the most items the shop does not sell?")
+    for cat, n in top(na, 3):
+        print(f"  {cat}: {n}")
+    return top(na, 3)
+
+
+q5()
