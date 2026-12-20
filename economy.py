@@ -61,3 +61,23 @@ def q3():
 
 
 q3()
+
+def q4():
+    ratios = []
+    for item in items:
+        if item[S] != "NA" and item[B] != "NA" and float(item[B]) > 0:
+            ratios.append(float(item[S]) / float(item[B]))
+    quarter = sum(1 for r in ratios if abs(r - 0.25) < 0.005)
+    mean = sum(ratios) / len(ratios)
+    print("Q4: sell / buy")
+    print(f"  Items with both: {len(ratios):,}")
+    print(f"  Min {min(ratios):.2f}, max {max(ratios):.2f}, mean {mean:.2f}")
+    print(f"  Ratio is 0.25: {quarter:,} ({quarter / len(ratios):.1%})")
+   
+    print("  Comment: sell = buy / 4, so buy-then-sell loses 75%.")
+    print("  The designer chose this so players cannot get infinite money")
+    print("  and must earn bells by fishing, catching bugs and so on.")
+    return mean, quarter, len(ratios)
+
+
+q4()
