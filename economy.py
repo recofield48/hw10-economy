@@ -29,7 +29,7 @@ def q1():
     return counts
 
 
-q1()
+
 
 def q2():
     priced = []
@@ -43,7 +43,7 @@ def q2():
     return priced[:5]
 
 
-q2()
+
 
 def q3():
     total, count = {}, {}
@@ -60,7 +60,7 @@ def q3():
     return ranked
 
 
-q3()
+
 
 def q4():
     ratios = []
@@ -80,7 +80,7 @@ def q4():
     return mean, quarter, len(ratios)
 
 
-q4()
+
 
 def q5():
     na = {}
@@ -93,4 +93,27 @@ def q5():
     return top(na, 3)
 
 
-q5()
+
+print("=" * 44)
+counts = q1()
+print()
+expensive = q2()
+print()
+ranked = q3()
+print()
+mean, quarter, both = q4()
+print()
+na_top = q5()
+print()
+print("=" * 44)
+print("SUMMARY: ACNH game economy")
+print("=" * 44)
+print(f"Items:              {len(items):,}")
+print(f"Categories:         {len(counts)}")
+print(f"Biggest category:   {top(counts, 1)[0][0]} ({top(counts, 1)[0][1]:,})")
+print(f"Most expensive:     {expensive[0][0]} ({expensive[0][1]:,})")
+print(f"Best category:      {ranked[0][0]} (avg sell {ranked[0][1]:,.0f})")
+print(f"Worst category:     {ranked[-1][0]} (avg sell {ranked[-1][1]:,.0f})")
+print(f"Rule:               sell = buy / 4 ({quarter / both:.1%} of items)")
+print(f"Most unbuyable:     {na_top[0][0]} ({na_top[0][1]})")
+print("=" * 44)
